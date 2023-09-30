@@ -1,0 +1,229 @@
+<template>
+  <div class="footer primary pt-14 pb-4">
+    <div class="max-width">
+      <v-row>
+        <v-col md="4" cols="12">
+          <div class="footer-logo">
+            <img src="@/assets/images/logo-footer.png" alt="" />
+          </div>
+        </v-col>
+        <v-col md="8" cols="12">
+          <v-row>
+            <v-col
+              class="d-flex align-center"
+              cols="6" md="4"
+              v-for="(contact, i) in contacts"
+              :key="i"
+            >
+              <img
+                width="60"
+                height="60"
+                :src="getImageUrl(contact.img)"
+                alt=""
+              />
+              <div class="mx-3">
+                <span class="d-block white--text font-20">{{
+                  contact.title
+                }}</span>
+                <span class="d-block white--text font-18">{{
+                  contact.value
+                }}</span>
+              </div>
+            </v-col>
+          </v-row>
+        </v-col>
+      </v-row>
+      <v-divider color="#6C6D72" class="my-8"></v-divider>
+
+      <v-row>
+        <v-col cols="12" md="8" class="d-flex">
+          <v-row>
+            <v-col cols="6" md="4" v-for="(list, i) in lists" :key="i">
+              <span class="secondary--text font-600 font-20">{{
+                list.title
+              }}</span>
+              <div class="my-3">
+                <span
+                  class="white--text font-500 font-18 cursor-pointer d-block mb-1"
+                  v-for="(link, j) in list.links"
+                  :key="j"
+                >
+                  {{ link.title }}
+                </span>
+              </div>
+            </v-col>
+          </v-row>
+        </v-col>
+        <v-col cols="12" md="4">
+          <div class="footer-field">
+            <span class="d-block white--text font-20 font-600">Subscribe</span>
+            <span class="d-block white--text font-18"
+              >Join Our Mailing List & to get our news.</span
+            >
+
+            <v-text-field
+              v-model="message"
+              variant="outlined"
+              placeholder="your email address"
+              type="text"
+              dense
+              class="footer-input mt-4"
+            >
+              <template v-slot:append-inner>
+                <v-btn color="#F6F6FA" height="100%" flat> Subscribe </v-btn>
+              </template>
+            </v-text-field>
+          </div>
+        </v-col>
+      </v-row>
+
+      <v-divider color="#6C6D72" class="my-8"></v-divider>
+
+      <div class="my-2 d-flex align-center justify-space-between">
+        <span class="font-18 white--text">
+          Copyright ©
+          <span class="secondary--text">MIALYSI</span>
+        </span>
+
+        <div class="d-flex align-center justify-end">
+          <span class="white--text mx-3">Follow :</span>
+
+          <div class="d-flex align-center mt-1">
+            <a class="mx-1" href="" v-for="(social, i) in socials" :key="i">
+              <img :src="getImageUrl(social.img)" alt="" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+export default {
+  data: () => ({
+    contacts: [
+      {
+        title: "Call Us",
+        value: "+01 569 896 654",
+        img: "phone",
+      },
+      {
+        title: "Mail Us",
+        value: "Info@Example.com",
+        img: "message",
+      },
+      {
+        title: "Location",
+        value: "Amsterdam, 109-74",
+        img: "map",
+      },
+    ],
+    lists: [
+      {
+        title: "Quick Link",
+        links: [
+          {
+            title: "Home",
+          },
+          {
+            title: "About Us",
+          },
+          {
+            title: "Blog",
+          },
+          {
+            title: "Services",
+          },
+          {
+            title: "Contact",
+          },
+        ],
+      },
+      {
+        title: "Our Services",
+        links: [
+          {
+            title: "Financial Consulting",
+          },
+          {
+            title: "Programs",
+          },
+          {
+            title: "Company ",
+          },
+          {
+            title: "Management",
+          },
+          {
+            title: "Insurance & Finance",
+          },
+        ],
+      },
+      {
+        title: "Uitility Page",
+        links: [
+          {
+            title: "Style",
+          },
+          {
+            title: "Guide",
+          },
+          {
+            title: "Licenses",
+          },
+          {
+            title: "Instructions",
+          },
+          {
+            title: "Changelog",
+          },
+        ],
+      },
+    ],
+    socials: [
+      {
+        img: "insta-icon",
+      },
+      {
+        img: "facebook",
+      },
+      {
+        img: "twitter",
+      },
+      {
+        img: "pintrest-icon",
+      },
+    ],
+  }),
+  methods: {
+    getImageUrl(name) {
+      return new URL(`../assets/images/${name}.png`, import.meta.url).href;
+    },
+  },
+};
+</script>
+
+<style lang="scss">
+.footer {
+  .footer-logo {
+    width: 300px;
+  }
+  .footer-field {
+    background: #9094b3;
+    padding: 42px 36px;
+    width: 100%;
+    .v-field {
+      padding: 0px;
+    }
+    .v-field__overlay {
+      background: white !important;
+    }
+    .v-field__loader {
+      display: none !important;
+    }
+    .footer-input {
+    }
+  }
+}
+</style>

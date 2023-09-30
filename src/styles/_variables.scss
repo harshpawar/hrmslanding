@@ -1,0 +1,50 @@
+$primary: #3a3d54;
+$secondary: #f57343;
+$white: #fff;
+$dark-text: #2e2e2e;
+$grey-text: #676767;
+$lightgrey-text: #6F6F75;
+
+.primary--text {
+  color: $primary;
+}
+
+.secondary--text {
+  color: $secondary;
+}
+
+.white--text {
+  color: $white;
+}
+
+.dark--text {
+  color: $dark-text;
+}
+
+.grey--text {
+  color: $grey-text;
+}
+
+
+.lightgrey--text {
+  color: $lightgrey-text;
+}
+
+.primary {
+  background: $primary;
+}
+
+.secondary {
+  background: $secondary;
+}
+
+.filter-secondary {
+  filter: invert(28%) sepia(96%) saturate(2181%) hue-rotate(227deg)
+    brightness(100%) contrast(102%);
+}
+
+.is-typed {
+  span {
+    color: $primary;
+  }
+}
