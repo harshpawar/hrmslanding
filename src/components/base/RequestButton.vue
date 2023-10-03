@@ -3,12 +3,19 @@
     <v-btn color="secondary" flat height="50px" width="140px" rounded="xl">
       <span class="white--text font-14 uppercase">Request Demo</span>
     </v-btn>
-    <img class="request-btn__img" width="60" src="@/assets/images/button-animation.gif" alt="" />
+    <img v-if="hasAnimation" class="request-btn__img" width="60" src="@/assets/images/button-animation.gif" alt="" />
   </div>
 </template>
 
 <script>
-export default {};
+export default {
+  props:{
+    hasAnimation:{
+      type: Boolean,
+      default: true
+    }
+  }
+};
 </script>
 
 <style lang="scss" scoped>

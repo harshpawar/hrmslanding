@@ -1,14 +1,9 @@
 <template>
   <div class="hero-section mt-4">
-
-    <v-row class="h-100 hero-section__max-width relative">
-      <v-col cols="12" md="6" class="relative h-100">
-        <img
-          class="hero-section__image"
-          src="@/assets/images/hero-img.gif"
-          alt=""
-        />
-        <div class="hero-title">
+    <div class="max-width">
+      <div class="d-flex align-center hero-title">
+        <img width="250" :src="getImageUrl('gif1', 'gif')" />
+        <div>
           <VueWriter
             class="z-9"
             :array="['Why choose multiple HR tools,|']"
@@ -18,54 +13,90 @@
           >
           </VueWriter>
         </div>
-      </v-col>
-      <v-col cols="12" md="6" class="hero-section__text">
-        <span class="font-40 font-600 primary--text uppercase mb-4 d-block"
-          >Implementing an HRMS can:</span
+      </div>
+      <v-row
+        class="relative"
+        align="center"
+        justify="center"
+        v-if="!$vuetify.display.smAndDown"
+        :key="keyUpdate"
+      >
+        <v-col md="4" class="relative">
+          <img class="buble-1" :src="getImageUrl('animation-buble')" />
+          <img :src="getImageUrl('img1')" />
+        </v-col>
+        <v-col md="4" class="pr-14 relative">
+          <img class="buble-2" :src="getImageUrl('animation-buble')" />
+          <img class="w-100 second-img" :src="getImageUrl('img2')" />
+        </v-col>
+        <v-col md="4" class="relative">
+          <img class="buble-3" :src="getImageUrl('animation-buble')" />
+          <img class="w-100" :src="getImageUrl('img3')" />
+        </v-col>
+      </v-row>
+
+      <Splide
+        class="relative z-99"
+        :options="options"
+        ref="splide"
+        v-if="$vuetify.display.smAndDown"
+      >
+        <SplideSlide
+          class="pa-5 text-center"
+          v-for="(image, i) in images"
+          :key="i"
         >
-
-        <ul class="px-5">
-          <li
-            class="font-20 font-600 primary--text"
-            v-for="detail in details"
-            :key="detail"
-          >
-            {{ detail }}
-          </li>
-        </ul>
-
-        <request-button class="mt-4"></request-button>
-      </v-col>
-    </v-row>
-    <img class="hero-section__clip" src="@/assets/images/hero-clip.png" alt="">
+          <img class="mx-auto" :src="getImageUrl(image)" />
+        </SplideSlide>
+      </Splide>
+    </div>
   </div>
 </template>
 
 <script>
-import RequestButton from '@/components/base/RequestButton.vue';
 export default {
-  components: { RequestButton },
   data: () => ({
-    details: [
-      "Reduce staff turnover by 15%",
-      "Enhance employee engagement by 20%",
-      "Free up to 20 hours each week from manual HR tasks",
-    ],
+    images: ["img1", "img2", "img3"],
+    options: {
+      perPage: 1,
+      focus: 0,
+      arrows: false,
+      pagination: false,
+      autoplay: true,
+      interval: 2000,
+      type: "fade",
+    },
+    keyUpdate: false
   }),
+  methods: {
+    getImageUrl(name, type = "png") {
+      return new URL(
+        `../../../assets/images/header/${name}.${type}`,
+        import.meta.url
+      ).href;
+    },
+  },
+  created(){
+    setInterval(() => {
+    
+      this.keyUpdate = !this.keyUpdate
+    }, 10000);
+  }
 };
 </script>
 
 <style lang="scss">
 .hero-section {
-  height: 650px;
   position: relative;
   overflow: hidden;
-  &__max-width{
+  padding-bottom: 10px !important;
+
+  &__max-width {
     max-width: 1500px;
-    margin: auto
+    margin: auto;
   }
-  &__text{
-    margin-top: 70px
+  &__text {
+    margin-top: 70px;
   }
   &__image {
     position: absolute !important;
@@ -94,35 +125,83 @@ export default {
   }
   .hero-title {
     position: relative;
-    top: 50px;
-    left: 130px;
   }
-  &__clip{
+  &__clip {
     position: absolute;
     bottom: -122%;
-    right: 0px
+    right: 0px;
+  }
+
+  .second-img {
+    position: relative;
+    left: -40px;
+  }
+  .buble-1 {
+    position: absolute;
+    left: 40%;
+    top: 0px;
+    transform: translateX(-50%) rotate(180deg);
+    opacity: 0;
+    animation: animationBuble 2000ms ease-in-out;
+    animation-delay: 2000ms;
+    top: 100px;
+  }
+
+  .buble-2 {
+    position: absolute;
+    left: 40%;
+    top: 0px;
+    transform: translateX(-50%);
+    opacity: 0;
+    animation: animationBubleReverse 2s ease-in-out ;
+    animation-delay: 5000ms;
+    top: -100px;
+  }
+
+  .buble-3 {
+    position: absolute;
+    left: 40%;
+    top: 0px;
+    transform: translateX(-50%);
+    opacity: 0;
+    animation: animationBubleReverse 2s ease-in-out ;
+    animation-delay: 5000ms;
+    top: -100px;
   }
 
   @media (max-width: 960px) {
-    &__image{
-      left: -60px;
-      width: 500px;
-    }
     .hero-title {
-      position: relative;
-      top: 20px;
-      left: 40px;
-      width: 330px
-    }
-    &__clip{
-      bottom: -150%;
-    }
-    &__text{
-      top: 50px;
-      position: absolute;
-      left: 40px;
-      z-index: 999
+      left: -70px;
+      div {
+        position: relative;
+        left: -20px;
+      }
     }
   }
 }
+
+@keyframes animationBuble {
+  0% {
+    opacity: 0;
+    top: 100px;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    top: -100px;
+  }
+}
+@keyframes animationBubleReverse {
+  0%{
+    opacity: 0;
+    top: -90px;
+  }
+  100% {
+    opacity: 1;
+    top: 100px;
+  }
+}
+
 </style>
