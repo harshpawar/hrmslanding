@@ -6,7 +6,7 @@
         <div>
           <VueWriter
             class="z-9"
-            :array="['Why choose multiple HR tools,|']"
+            :array="['Why choose multiple HR tools,|', 'When you can have the one solution?|']"
             :eraseSpeed="50"
             :typeSpeed="100"
             :delay="1000"
@@ -39,13 +39,16 @@
         class="relative z-99"
         :options="options"
         ref="splide"
+        :key="keyUpdate"
         v-if="$vuetify.display.smAndDown"
       >
         <SplideSlide
-          class="pa-5 text-center"
+          class="pa-5 text-center relative"
           v-for="(image, i) in images"
           :key="i"
         >
+          <img :class="i == 0 ? 'buble-1': 'buble-2'" class="" :src="getImageUrl('animation-buble')" />
+
           <img class="mx-auto" :src="getImageUrl(image)" />
         </SplideSlide>
       </Splide>
@@ -62,9 +65,11 @@ export default {
       focus: 0,
       arrows: false,
       pagination: false,
+      pauseOnHover: false,
+      pauseOnFocus: false,
       autoplay: true,
-      interval: 2000,
-      type: "fade",
+      type: 'fade',
+      interval: 3000,
     },
     keyUpdate: false
   }),
