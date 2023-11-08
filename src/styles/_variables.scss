@@ -4,6 +4,7 @@ $white: #fff;
 $dark-text: #2e2e2e;
 $grey-text: #676767;
 $lightgrey-text: #6F6F75;
+$orange: #EC6726;
 
 .primary--text {
   color: $primary;
@@ -30,12 +31,19 @@ $lightgrey-text: #6F6F75;
   color: $lightgrey-text;
 }
 
+.orange--text{
+  color: $orange
+}
 .primary {
   background: $primary;
 }
 
 .secondary {
   background: $secondary;
+}
+
+.orange-bg{
+  background: $orange
 }
 
 .filter-secondary {

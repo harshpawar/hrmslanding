@@ -8,13 +8,13 @@
       <div class="d-flex align-center justify-space-between h-100 w-100">
         <!-- logo -->
         <img
-          @click="$router.push('/top-traders')"
+          @click="$router.push('/')"
           class="cursor-pointer"
           src="@/assets/images/logo.png"
         />
         <div class="py-3 d-flex align-center justify-center pt-10">
           <router-link
-            to="/top-traders"
+            :to="link.router"
             class="cursor-pointer mx-4 navbar__link"
             :class="link.active ? 'secondary--text ' : ''"
             v-for="(link, i) in links"
@@ -52,22 +52,27 @@ export default {
       {
         name: "Home",
         active: false,
+        router: '/'
       },
       {
         name: "Core Modules",
         active: false,
+        router: ''
       },
       {
         name: "Extensions",
         active: false,
+        router: ''
       },
       {
         name: "About us",
         active: false,
+        router: 'about-us'
       },
       {
         name: "Contact us",
         active: false,
+        router: 'contact-us'
       },
     ],
   }),

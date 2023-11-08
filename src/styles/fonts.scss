@@ -39,36 +39,36 @@
   }
 }
 .font-20 {
-  font-size: 19px;
+  font-size: 20px;
   @media (max-width: 600px) {
     font-size: calc(20px - 6px);
   }
 }
 .font-22 {
-  font-size: 21px;
+  font-size: 22px;
   @media (max-width: 600px) {
     font-size: calc(22px - 6px);
   }
 }
 .font-24 {
-  font-size: 22px;
+  font-size: 24px;
   @media (max-width: 600px) {
     font-size: calc(24px - 6px);
   }
 }
 .font-25 {
-  font-size: 23px;
+  font-size: 25px;
   @media (max-width: 600px) {
     font-size: calc(25px - 6px);
   }
 }
 .font-30 {
-  font-size: 24px;
+  font-size: 30px;
   @media (max-width: 960px) {
-    font-size: 21px;
+    font-size: 22px;
   }
   @media (max-width: 600px) {
-    font-size: calc(25px - 6px);
+    font-size: calc(30px - 6px);
   }
 }
 
@@ -102,6 +102,15 @@
   }
 }
 
+.font-48 {
+  font-size: 48px;
+  @media (max-width: 960px) {
+    font-size: 40px;
+  }
+  @media (max-width: 600px) {
+    font-size: calc(48px - 20px);
+  }
+}
 .font-50 {
   font-size: 47px;
   @media (max-width: 960px) {
@@ -122,17 +131,20 @@
   }
 }
 
+.font-900 {
+  font-weight: 900 !important;
+}
 .font-700 {
-  font-weight: 700;
+  font-weight: 700 !important;
 }
 .font-600 {
-  font-weight: 600;
+  font-weight: 600 !important;
 }
 .font-500 {
-  font-weight: 500;
+  font-weight: 500 !important;
 }
 .font-300 {
-  font-weight: 300;
+  font-weight: 300 !important;
 }
 
 .line-35 {

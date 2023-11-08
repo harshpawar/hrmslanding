@@ -37,7 +37,7 @@
 
       </div>
       <v-list class="px-3" v-model="group">
-        <v-list-item class="cursor-pointer">
+        <v-list-item class="cursor-pointer" @click="$router.push('/')">
           <span class="font-16 d-inline-block pb-1 pt-2 text-white">Home</span>
         </v-list-item>
         <v-list-item class="cursor-pointer">
@@ -46,10 +46,10 @@
         <v-list-item class="cursor-pointer">
           <span class="font-16 d-inline-block pb-1 pt-2 text-white">Extensions</span>
         </v-list-item>
-        <v-list-item class="cursor-pointer">
+        <v-list-item class="cursor-pointer" @click="$router.push('/about-us')">
           <span class="font-16 d-inline-block pb-1 pt-2 text-white">About us</span>
         </v-list-item>
-        <v-list-item class="cursor-pointer">
+        <v-list-item class="cursor-pointer" @click="$router.push('/contact-us')">
           <span class="font-16 d-inline-block pb-1 pt-2 text-white">Contact us</span>
         </v-list-item>
       </v-list>
