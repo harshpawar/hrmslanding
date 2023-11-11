@@ -6,7 +6,7 @@
         <div>
           <VueWriter
             class="z-9"
-            :array="['Why choose multiple HR tools,|', 'When you can have the one solution?|']"
+            :array="['Why choose multiple HR tools,|', 'When you can have the one solution?']"
             :eraseSpeed="50"
             :typeSpeed="100"
             :delay="1000"
@@ -83,7 +83,7 @@ export default {
   },
   created(){
     setInterval(() => {
-    
+
       this.keyUpdate = !this.keyUpdate
     }, 10000);
   }
