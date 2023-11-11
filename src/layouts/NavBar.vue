@@ -57,12 +57,12 @@ export default {
       {
         name: "Core Modules",
         active: false,
-        router: ''
+        router: 'core-models'
       },
       {
         name: "Extensions",
         active: false,
-        router: ''
+        router: 'extentions'
       },
       {
         name: "About us",

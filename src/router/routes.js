@@ -19,6 +19,16 @@ const routes = [
         name: "Contact",
         component: () => import("../views/contactus/IndexView.vue"),
       },
+      {
+        path: "/core-models",
+        name: "Core Models",
+        component: () => import("../views/core-models/IndexView.vue"),
+      },
+      {
+        path: "/extentions",
+        name: "Extentions",
+        component: () => import("../views/extentions/IndexView.vue"),
+      },
     ]
   }
 ];

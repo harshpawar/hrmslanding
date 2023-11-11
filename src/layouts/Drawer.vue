@@ -40,10 +40,10 @@
         <v-list-item class="cursor-pointer" @click="$router.push('/')">
           <span class="font-16 d-inline-block pb-1 pt-2 text-white">Home</span>
         </v-list-item>
-        <v-list-item class="cursor-pointer">
+        <v-list-item class="cursor-pointer" @click="$router.push('/core-models')">
           <span class="font-16 d-inline-block pb-1 pt-2 text-white">Core Modules</span>
         </v-list-item>
-        <v-list-item class="cursor-pointer">
+        <v-list-item class="cursor-pointer" @click="$router.push('/extentions')">
           <span class="font-16 d-inline-block pb-1 pt-2 text-white">Extensions</span>
         </v-list-item>
         <v-list-item class="cursor-pointer" @click="$router.push('/about-us')">
