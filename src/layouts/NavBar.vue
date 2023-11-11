@@ -23,14 +23,20 @@
             <span class="font-16 font-500 text-black">{{ link.name }}</span>
           </router-link>
 
-          <v-text-field
-            label="Search"
-            append-inner-icon="mdi-account"
-            variant="solo"
-            hide-details
-            flat
-            class="search-field ml-4"
-          ></v-text-field>
+          <v-btn
+          color="primary"
+          elevation="0"
+          width="180px"
+          rounded
+
+          height="45px"
+          class="ml-3 cursor-pointer"
+          @click="window.open('https://dashboard.mialysi.com/login')"
+
+        >
+          <span class=" font-700 font-18">Signin / Signup</span>
+        </v-btn>
+
         </div>
       </div>
     </div>

@@ -11,7 +11,9 @@
           <v-row>
             <v-col
               class="d-flex align-center"
-              cols="6" md="4"
+              cols="12"
+              md="4"
+              sm="6"
               v-for="(contact, i) in contacts"
               :key="i"
             >
@@ -68,6 +70,7 @@
               type="text"
               dense
               class="footer-input mt-4"
+              hide-details
             >
               <template v-slot:append-inner>
                 <v-btn color="#F6F6FA" height="100%" flat> Subscribe </v-btn>
@@ -223,6 +226,12 @@ export default {
       display: none !important;
     }
     .footer-input {
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer-field {
+      padding: 14px;
     }
   }
 }

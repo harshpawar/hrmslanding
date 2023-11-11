@@ -21,9 +21,9 @@
         <div class="models-page__card secondary"></div>
 
         <div
-          class="bg-white  radius-10 z-9 relative transition-03"
+          class="bg-white  radius-10 z-9 relative transition-03 cursor-pointer "
           :class="[model.active ? 'py-8' : 'py-5', $vuetify.display.smAndDown ? 'px-6': ' px-14']"
-
+          @click="toggleModel(i)"
         >
           <div
             class="d-flex align-start justify-space-between "
@@ -51,7 +51,7 @@
               </div>
             </div>
             <img
-              class="mt-2 cursor-pointer transition-03"
+              class="mt-2 transition-03"
               :src="
                 getImageUrl(
                   `core-models/arrow-${model.active ? 'primary' : 'black'}.svg`
@@ -59,7 +59,7 @@
               "
               alt=""
               :class="model.active ? '' : 'mt-5'"
-              @click="toggleModel(i)"
+              
             />
           </div>
           <p

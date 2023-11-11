@@ -15,8 +15,9 @@
         <div class="models-page__card primary"></div>
 
         <div
-          class="bg-white radius-10 z-9 relative transition-03"
-          :class="[model.active ? 'py-8' : 'py-5', $vuetify.display.smAndDown ? 'px-6': 'px-14']"
+          class="bg-white  radius-10 z-9 relative transition-03 cursor-pointer "
+          :class="[model.active ? 'py-8' : 'py-5', $vuetify.display.smAndDown ? 'px-6': ' px-14']"
+          @click="toggleModel(i)"
         >
           <div class="d-flex align-start justify-space-between">
             <div class="d-flex">
