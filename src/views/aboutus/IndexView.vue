@@ -11,20 +11,20 @@
               :class="$vuetify.display.smAndDown ? '': ' mx-auto'"
               src="@/assets/images/about/logo-img.png"
             />
-            <img
+            <!-- <img
             v-if="!$vuetify.display.smAndDown"
               class="d-block mx-auto mt-8"
               src="@/assets/images/about/arrow.png"
-            />
-            <img v-if="!$vuetify.display.smAndDown" class="d-block mx-auto mt-8" src="@/assets/images/logo.png" />
+            /> -->
+            <!-- <img v-if="!$vuetify.display.smAndDown" class="d-block mx-auto mt-8" src="@/assets/images/logo.png" /> -->
           </div>
         </v-col>
         <v-col md="7" cols="12">
-          <div class="my-10">
+          <div >
             <h3 class="uppercase font-30 font-700">
               Personalized HR software solutions that fit your unique needs
             </h3>
-            <img v-if="!$vuetify.display.smAndDown" class="opacity-0" src="@/assets/images/about/arrow.png" />
+            <!-- <img v-if="!$vuetify.display.smAndDown" class="opacity-0" src="@/assets/images/about/arrow.png" /> -->
             <p class="font-600 primary--text text-justify">{{ description }}</p>
           </div>
         </v-col>
@@ -32,7 +32,7 @@
     </div>
 
     <!-- section 2 -->
-    <div class="orange-bg about-section">
+    <div class="bg-orange about-section">
       <div class="max-width">
         <v-row align="center">
           <v-col md="3" cols="12" class="text-center pr-100">
@@ -125,7 +125,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .about-section {
   padding: 100px 0px;
 }

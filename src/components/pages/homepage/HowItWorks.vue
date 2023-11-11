@@ -13,6 +13,7 @@
           :key="i"
           class="flex-slide primary"
           :class="slide.active ? 'flex-slide--active secondary' : ''"
+          @click="clickHandler(i)"
         >
           <transition name="fade" mode="out-in">
             <div class="slide-content" v-if="slide.active">
@@ -33,7 +34,7 @@
               >
                 <div
                   class="slide-count primary mx-0 mt-13"
-                  @click="clickHandler(i)"
+                  
                 >
                   <span class="white--text font-600 font-15">{{ i + 1 }}</span>
                 </div>

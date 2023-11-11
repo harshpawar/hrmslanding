@@ -19,6 +19,7 @@ export default createVuetify({
         colors: {
           primary: "#3A3D54",
           secondary: "#F57343",
+orange: '#EC6726'
         },
       },
     },
