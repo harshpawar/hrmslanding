@@ -10,12 +10,14 @@
         <v-col md="8" cols="12">
           <v-row>
             <v-col
-              class="d-flex align-center"
+              class="d-flex align-center cursor-pointer"
               cols="12"
               md="4"
               sm="6"
               v-for="(contact, i) in contacts"
               :key="i"
+              @click="contactHandler(contact.value, contact.type)"
+
             >
               <img
                 width="60"
@@ -28,7 +30,7 @@
                   contact.title
                 }}</span>
                 <span class="d-block white--text font-18">{{
-                  contact.value
+                  contact.description
                 }}</span>
               </div>
             </v-col>
@@ -56,7 +58,7 @@
             </v-col>
           </v-row>
         </v-col>
-        <v-col cols="12" md="4">
+        <!-- <v-col cols="12" md="4">
           <div class="footer-field">
             <span class="d-block white--text font-20 font-600">Subscribe</span>
             <span class="d-block white--text font-18"
@@ -77,7 +79,7 @@
               </template>
             </v-text-field>
           </div>
-        </v-col>
+        </v-col> -->
       </v-row>
 
       <v-divider color="#6C6D72" class="my-8"></v-divider>
@@ -108,17 +110,23 @@ export default {
     contacts: [
       {
         title: "Call Us",
-        value: "+01 569 896 654",
+        description: "+1(514)605-0208",
+        value: "+1(514)605-0208",
+        type: 'phone',
         img: "phone",
       },
       {
         title: "Mail Us",
-        value: "Info@Example.com",
+        description: "Contact@Mialysi.com",
+        value: "Contact@Mialysi.com",
+        type: 'mail',
         img: "message",
       },
       {
         title: "Location",
-        value: "Amsterdam, 109-74",
+        description: "Canada",
+        type: 'location',
+        value: "https://www.google.com/maps/d/viewer?mid=1cVySmzvB3jnyWKPrfxwJOaqkm-E&hl=en&ll=58.395352880658464%2C-102.23139867504932&z=6",
         img: "map",
       },
     ],
@@ -203,6 +211,18 @@ export default {
     getImageUrl(name) {
       return new URL(`../assets/images/${name}.png`, import.meta.url).href;
     },
+    contactHandler(value, type) {
+      if(type == 'mail'){
+
+        window.location.href = 'mailto:' + value;
+      }
+      if(type == 'location'){
+        window.open('')
+      }
+      if(type == 'phone'){
+        window.location.href = 'tel:' + value;
+      }
+}
   },
 };
 </script>

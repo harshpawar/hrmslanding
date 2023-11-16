@@ -31,7 +31,7 @@
 
           height="45px"
           class="ml-3 cursor-pointer"
-          @click="window.open('https://dashboard.mialysi.com/login')"
+          @click="goTo"
 
         >
           <span class=" font-700 font-18">Signin / Signup</span>
@@ -82,6 +82,11 @@ export default {
       },
     ],
   }),
+  methods:{
+    goTo(){
+      window.open('https://dashboard.mialysi.com/login')
+    }
+  }
 };
 </script>
 
