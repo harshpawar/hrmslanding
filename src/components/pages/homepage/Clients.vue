@@ -33,18 +33,17 @@
                   class="d-block mx-auto"
                   :src="getImageUrl(client.img)"
                   alt=""
-                  width="50"
-                  height="50"
+                  width="45"
+                  height="45"
                 />
-                <div class="mx-3">
-                  <span class="d-block font-18">{{ client.name }}</span>
+                <div class="mx-2">
+                  <span class="d-block font-16">{{ client.name }}</span>
                   <span class="d-block font-14">{{ client.job }}</span>
                 </div>
               </div>
 
               <v-rating
                 :model-value="client.rate"
-                class="ma-2"
                 color="yellow-darken-3"
                 density="compact"
                 size="x-small"
@@ -647,67 +646,35 @@ export default {
     clients: [
       {
         img: "profile",
-        name: "Leo",
-        job: "Lead Designer",
-        rate: 4,
-        title: "It was a very good experience",
-        desc: " Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus nibh mauris, nec turpis orci lectus maecenas. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu. Faucibus venenatis felis id augue sit cursus pellentesque enim arcu. Elementum felis magna pretium in tincidunt. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu.",
+        name: "Emily Johnson",
+        job: "HR Director",
+        rate: 5,
+        title: "",
+        desc: "Mialysi has transformed our HR management. It's modular, user-friendly, and covers all our needs. A true all-in-one solution that saves time and boosts efficiency! ",
       },
       {
         img: "profile",
-        name: "Leo",
-        job: "Lead Designer",
-        rate: 4,
-        title: "It was a very good experience",
-        desc: " Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus nibh mauris, nec turpis orci lectus maecenas. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu. Faucibus venenatis felis id augue sit cursus pellentesque enim arcu. Elementum felis magna pretium in tincidunt. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu.",
+        name: "John Andersen",
+        job: "HR Director",
+        rate: 5,
+        title: "",
+        desc: "Mialysi has revolutionized our HR processes. From employee information to payroll and invoicing, it covers all our needs. It's a comprehensive and efficient solution that saves us time and money. Highly recommended! ",
       },
       {
         img: "profile",
-        name: "Leo",
-        job: "Lead Designer",
-        rate: 4,
-        title: "It was a very good experience",
-        desc: " Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus nibh mauris, nec turpis orci lectus maecenas. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu. Faucibus venenatis felis id augue sit cursus pellentesque enim arcu. Elementum felis magna pretium in tincidunt. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu.",
+        name: "Sarah Thompson",
+        job: "CEO",
+        rate: 5,
+        title: "",
+        desc: "With Mialysi, we found the all-in-one HR solution we were looking for. It's intuitive, easy to use, and covers every aspect of HR management. A game-changer for our company! ",
       },
       {
         img: "profile",
-        name: "Leo",
-        job: "Lead Designer",
-        rate: 4,
-        title: "It was a very good experience",
-        desc: " Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus nibh mauris, nec turpis orci lectus maecenas. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu. Faucibus venenatis felis id augue sit cursus pellentesque enim arcu. Elementum felis magna pretium in tincidunt. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu.",
-      },
-      {
-        img: "profile",
-        name: "Leo",
-        job: "Lead Designer",
-        rate: 4,
-        title: "It was a very good experience",
-        desc: " Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus nibh mauris, nec turpis orci lectus maecenas. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu. Faucibus venenatis felis id augue sit cursus pellentesque enim arcu. Elementum felis magna pretium in tincidunt. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu.",
-      },
-      {
-        img: "profile",
-        name: "Leo",
-        job: "Lead Designer",
-        rate: 4,
-        title: "It was a very good experience",
-        desc: " Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus nibh mauris, nec turpis orci lectus maecenas. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu. Faucibus venenatis felis id augue sit cursus pellentesque enim arcu. Elementum felis magna pretium in tincidunt. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu.",
-      },
-      {
-        img: "profile",
-        name: "Leo",
-        job: "Lead Designer",
-        rate: 4,
-        title: "It was a very good experience",
-        desc: " Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus nibh mauris, nec turpis orci lectus maecenas. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu. Faucibus venenatis felis id augue sit cursus pellentesque enim arcu. Elementum felis magna pretium in tincidunt. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu.",
-      },
-      {
-        img: "profile",
-        name: "Leo",
-        job: "Lead Designer",
-        rate: 4,
-        title: "It was a very good experience",
-        desc: " Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus nibh mauris, nec turpis orci lectus maecenas. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu. Faucibus venenatis felis id augue sit cursus pellentesque enim arcu. Elementum felis magna pretium in tincidunt. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu.",
+        name: "David Rodriguez",
+        job: "HR Manager",
+        rate: 5,
+        title: "",
+        desc: "Mialysi is the most comprehensive and efficient HR software I've come across. It streamlines processes, integrates with popular tools, and empowers employees. Wish we knew about it before! ",
       },
     ],
     options: {

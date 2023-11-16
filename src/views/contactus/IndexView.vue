@@ -42,7 +42,8 @@
                   placeholder="Describe"
                 ></textarea-field>
 
-                <v-btn
+                <div class="d-flex justify-end">
+                  <v-btn
                   class="mt-5"
                   color="secondary"
                   flat
@@ -52,6 +53,7 @@
                 >
                   <span class="white--text font-6">SEND</span>
                 </v-btn>
+                </div>
               </v-form>
             </div>
           </v-col>
@@ -59,7 +61,7 @@
       </div>
     </div>
 
-    <div class="subscribe-section orange-bg">
+    <div class="subscribe-section secondary">
       <div class="max-width relative">
         <div class="subscribe-bg">
 

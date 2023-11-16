@@ -5,7 +5,10 @@
         <span class="font-600 font-40 primary--text d-block mb-5 uppercase"
           >Core Modules</span
         >
-        <p class="font-20 primary--text " :class="$vuetify.display.smAndDown ? '': 'px-14'">
+        <p
+          class="font-20 primary--text"
+          :class="$vuetify.display.smAndDown ? '' : 'px-14'"
+        >
           With MiaLysi, you can effectively manage your organization's
           workforce, automate essential tasks, and optimize employee engagement.
           Here are the core modules that make Mialysi a powerful tool for your
@@ -35,9 +38,10 @@
                 width="80"
                 height="80"
               />
-              <span class="d-block font-15 font-600 dark--text uppercase mb-1">{{
-                card.title
-              }}</span>
+              <span
+                class="d-block font-15 font-600 dark--text uppercase mb-1"
+                >{{ card.title }}</span
+              >
               <p class="grey--text font-13">{{ card.desc }}</p>
             </div>
           </div>
@@ -110,7 +114,7 @@ export default {
     &__main {
       background: white;
       border-radius: 10px;
-      span{
+      span {
         transition: 0.3s;
       }
     }
@@ -125,18 +129,18 @@ export default {
       border-radius: 12px;
       transition: 0.4s;
       height: 250px;
-      opacity: 0
+      opacity: 0;
     }
 
     &:hover {
-      span{
-        color: #f57343
+      span {
+        color: #f57343;
       }
       .module-card__second-card {
         top: 0px;
         left: 11px;
         rotate: -4deg;
-      opacity: 1
+        opacity: 1;
       }
     }
   }
