@@ -25,7 +25,17 @@ const routes = [
         component: () => import("../views/core-models/IndexView.vue"),
       },
       {
+        path: "/core-models/:id",
+        name: "Core Models",
+        component: () => import("../views/core-models/IndexView.vue"),
+      },
+      {
         path: "/extentions",
+        name: "Extentions",
+        component: () => import("../views/extentions/IndexView.vue"),
+      },
+      {
+        path: "/extentions/:id",
         name: "Extentions",
         component: () => import("../views/extentions/IndexView.vue"),
       },

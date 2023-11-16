@@ -8,15 +8,16 @@
       </v-row>
 
       <div
-        class="mb-10 relative model-card"
-        v-for="(model, i) in models"
+        class="mb-10 relative model-card  "
+        v-for="(extention, i) in extentions"
+        :id="'extention-' + extention.id"
         :key="i"
       >
         <div class="models-page__card primary"></div>
 
         <div
           class="bg-white  radius-10 z-9 relative transition-03 cursor-pointer "
-          :class="[model.active ? 'py-8' : 'py-5', $vuetify.display.smAndDown ? 'px-6': ' px-14']"
+          :class="[extention.active ? 'py-8' : 'py-5', $vuetify.display.smAndDown ? 'px-6': ' px-14']"
           @click="toggleModel(i)"
         >
           <div class="d-flex align-start justify-space-between">
@@ -25,19 +26,19 @@
                 class=""
                 width="65"
                 height="65"
-                :src="getImageUrl(model.img)"
+                :src="getImageUrl(extention.img)"
                 alt=""
               />
               <div class="mx-10">
                 <span
                   class="d-block font-22 dark--text font-600 uppercase"
-                  :class="model.active ? '' : 'mt-4'"
-                  >{{ model.title }}</span
+                  :class="extention.active ? '' : 'mt-4'"
+                  >{{ extention.title }}</span
                 >
                 <p
                   class="mt-2 grey--text models-page__section-p"
-                  :class="model.active ? 'models-page__section-p--active' : ''"
-                  v-html="model.desc"
+                  :class="extention.active ? 'models-page__section-p--active' : ''"
+                  v-html="extention.desc"
                   v-if="!$vuetify.display.smAndDown"
                 ></p>
               </div>
@@ -46,18 +47,18 @@
               class="mt-2 cursor-pointer transition-03"
               :src="
                 getImageUrl(
-                  `core-models/arrow-${model.active ? 'primary' : 'black'}.svg`
+                  `core-models/arrow-${extention.active ? 'primary' : 'black'}.svg`
                 )
               "
               alt=""
-              :class="model.active ? '' : 'mt-5'"
+              :class="extention.active ? '' : 'mt-5'"
               @click="toggleModel(i)"
             />
           </div>
           <p
             class="mt-2 grey--text models-page__section-p"
-            :class="model.active ? 'models-page__section-p--active' : ''"
-            v-html="model.desc"
+            :class="extention.active ? 'models-page__section-p--active' : ''"
+            v-html="extention.desc"
             v-if="$vuetify.display.smAndDown"
           ></p>
         </div>
@@ -69,7 +70,7 @@
 <script>
 export default {
   data: () => ({
-    models: [
+    extentions: [
       {
         id: 1,
         title: "SCHEDULING ASSISTANT",
@@ -86,7 +87,7 @@ Overall, this feature provides a simple, efficient, and streamlined solution to 
         active: true,
       },
       {
-        id: 1,
+        id: 2,
         title: "ELECTRONIC SIGNATURE",
         desc: `
         This is the solution to streamline and simplify the entire document signing process for HR professionals, employees, and managers alike.
@@ -103,7 +104,7 @@ Overall, this feature provides a simple, efficient, and secure solution to all y
         active: false,
       },
       {
-        id: 1,
+        id: 3,
         title: "INTERNAL MESSENGER",
         desc: `
         With the Internal Messenger feature, you can now easily connect and communicate with your colleagues, employees, and managers, all from one central location. You can send and receive messages, files, and even emojis, in real-time, without having to use external messaging apps or platforms.
@@ -121,7 +122,7 @@ Overall, the Internal Company Messenger feature in Mialysi is a game-changer, pr
         active: false,
       },
       {
-        id: 1,
+        id: 4,
         title: "Video-Conferencing",
         desc: `
         With this feature, you can now connect Mialysi with leading video-conferencing solutions like Zoom, Microsoft Teams, and Google Meet, and enjoy a seamless and streamlined virtual meeting experience. You can easily schedule virtual meetings from within Mialysi, and invite attendees with a few clicks. The integration also allows you to see your colleagues' availability, schedule recurring meetings, and set up automatic reminders for upcoming virtual events.
@@ -132,7 +133,7 @@ This feature also enables you to join virtual meetings directly from Mialysi, wi
         active: false,
       },
       {
-        id: 1,
+        id: 5,
         title: "Mobile Application",
         desc: `
         You can now download Mialysi’s mobile app for free on your smartphone or tablet and enjoy a seamless and intuitive mobile experience. You can access your HR-related information, such as your payroll, benefits, and time-off balances, and easily request time off, view your schedule, and track your attendance, all from the palm of your hand.
@@ -158,6 +159,24 @@ Overall, the free Mobile Application in Mialysi is a game-changer, providing a s
       });
     },
   },
+  created() {
+    let id = this.$route.params.id;
+    setTimeout(() => {
+      if (id) {
+        this.extentions.forEach((extention) => {
+          if (extention.id == id) {
+            extention.active = true;
+            window.scrollTo({
+              top: document.querySelector("#extention-" + id).offsetTop - 300,
+              behavior: "smooth",
+            });
+          } else {
+            extention.active = false;
+          }
+        });
+      }
+    }, 100);
+  },  
 };
 </script>
 

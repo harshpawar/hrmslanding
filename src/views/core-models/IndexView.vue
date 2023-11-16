@@ -16,6 +16,7 @@
       <div
         class="mb-10 relative model-card"
         v-for="(model, i) in models"
+        :id="'model-' + model.id"
         :key="i"
       >
         <div class="models-page__card secondary"></div>
@@ -178,6 +179,24 @@ export default {
         }
       });
     },
+  },
+  created() {
+    let id = this.$route.params.id;
+    setTimeout(() => {
+      if (id) {
+        this.models.forEach((model) => {
+          if (model.id == id) {
+            model.active = true;
+            window.scrollTo({
+              top: document.querySelector("#model-" + id).offsetTop - 300,
+              behavior: "smooth",
+            });
+          } else {
+            model.active = false;
+          }
+        });
+      }
+    }, 100);
   },
 };
 </script>

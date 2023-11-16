@@ -19,10 +19,17 @@
         aria-label="My Favorite Images"
         ref="splide"
       >
-        <SplideSlide class="pa-5" v-for="(card, i) in cards" :key="i">
-          <div class="extention-card text-center">
+        <SplideSlide
+          class="pa-2 cursor-pointer"
+          v-for="(card, i) in cards"
+          :key="i"
+          @click="$router.push('extentions/' + card.id)"
+        >
+          <div class="extention-card text-center h-100">
             <img class="mx-auto mb-6" :src="getImageUrl(card.img)" />
-            <span class="font-600 font-22 d-block mb-3">{{ card.title }}</span>
+            <span class="font-600 font-22 d-block mb-3 uppercase">{{
+              card.title
+            }}</span>
             <p class="font-16 lightgrey--text">{{ card.desc }}</p>
           </div>
         </SplideSlide>
@@ -46,19 +53,40 @@ export default {
   data: () => ({
     cards: [
       {
-        img: "ex-1",
+        id: 1,
+        img: "core-models/scheduling.png",
         title: "SCHEDULING ASSISTANT",
         desc: "Optimize & simplify the process of scheduling appointments, meetings and interviews",
       },
       {
-        img: "ex-2",
+        id: 2,
+        img: "core-models/electronic.png",
         title: "ELECTRONIC SIGNATURE",
         desc: "Provide a simple, efficient & secure solution to all your document signing needs",
       },
       {
-        img: "ex-3",
+        id: 3,
+        img: "core-models/internal-messenger.png",
         title: "INTERNAL MESSENGER",
         desc: "Easily connect & communicate with your colleagues, employees & managers all from one central location",
+      },
+      {
+        id: 4,
+        title: "Video Conferencing",
+        desc: `
+        With this feature, you can now connect Mialysi with leading video-conferencing solutions like Zoom, Microsoft Teams etc.
+        `,
+        img: "core-models/video-extention.png",
+        active: false,
+      },
+      {
+        id: 5,
+        title: "Mobile Application",
+        desc: `
+        You can now download Mialysi’s mobile app for free on your smartphone or tablet and enjoy a seamless and intuitive mobile experience.
+        `,
+        img: "core-models/mobile-application.png",
+        active: false,
       },
     ],
     options: {
@@ -71,8 +99,7 @@ export default {
   }),
   methods: {
     getImageUrl(name) {
-      return new URL(`../../../assets/images/${name}.png`, import.meta.url)
-        .href;
+      return new URL(`../../../assets/images/${name}`, import.meta.url).href;
     },
     arrowHandler() {
       this.$refs.splide.go("-1");
@@ -90,7 +117,9 @@ export default {
   background-size: cover;
   padding: 60px 0px 120px 0px;
   position: relative;
-
+  .splide__slide {
+    height: 400px;
+  }
   &__layout {
     position: absolute;
     top: 0px;
@@ -116,7 +145,7 @@ export default {
     position: absolute;
     bottom: -80px;
     left: 30px;
-    transform: scaleX(-1) !important
+    transform: scaleX(-1) !important;
   }
   .direct-arrow {
     position: absolute;
@@ -125,8 +154,7 @@ export default {
     width: 140px;
   }
   @media (max-width: 1000px) {
-  padding: 40px 0px 80px 0px;
-
+    padding: 40px 0px 80px 0px;
   }
 }
 </style>

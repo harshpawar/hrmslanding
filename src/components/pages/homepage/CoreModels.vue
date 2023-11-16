@@ -26,7 +26,9 @@
           style="flex-direction: column"
           class="mb-10"
         >
-          <div class="module-card relative h-100">
+          <div class="module-card relative h-100 cursor-pointer"
+          @click="$router.push('core-models/'+card.id)"
+          >
             <div class="module-card__second-card secondary"></div>
             <div
               class="z-9 relative module-card__main py-8 px-4 text-center h-100"
@@ -56,43 +58,59 @@ export default {
   data: () => ({
     cards: [
       {
+        id: '1',
         img: "card-1",
         title: "Employee general information",
+        hash: "Employee general information",
         desc: "Streamline your HR processes & provide your team with easy access to secure employee data",
       },
       {
+        id: '2',
         img: "card-2",
         title: "Time tracking",
+        hash: "Time tracking",
         desc: "Accurately track employee attendance as well as simplify & automate time off requests",
       },
       {
+        id: '3',
         img: "card-3",
         title: "Payroll management",
+        hash: "Payroll management",
         desc: "Streamline your payroll processes & ensure that your employees are paid accurately & on time",
       },
       {
+        id: '4',
         img: "card-3",
         title: "invoicing",
+        hash: "invoicing",
         desc: "Effortlessly generate & dispatch invoices to your clients seamlessly from within our platform ",
       },
       {
+        id: '5',
         img: "card-1",
         title: "task management",
+        hash: "task management",
         desc: "Assign tasks to team members, set deadlines & track progress all in one place",
       },
       {
+        id: '6',
         img: "card-2",
         title: "recruitment",
+        hash: "recruitment",
         desc: "Have full control over your recruitment process with a streamlined & simplified feature",
       },
       {
+        id: '7',
         img: "card-3",
         title: "Performance management",
+        hash: "Performance management",
         desc: "Set performance goals, provide regular feedback & conduct performance evaluations in one place",
       },
       {
+        id: '8',
         img: "card-3",
         title: "Learning management",
+        hash: "Learning management",
         desc: "Create & manage training programs, track employee progress & evaluate the effectiveness of your training initiatives",
       },
     ],
