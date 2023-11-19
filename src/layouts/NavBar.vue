@@ -43,15 +43,19 @@
     <transition name="fade" mode="out-in">
       <router-view />
     </transition>
+    <footer-app></footer-app>
+
   </div>
 </template>
 
 <script>
 import DrawerApp from "./Drawer.vue";
+import FooterApp from './FooterApp.vue';
 
 export default {
   components: {
     DrawerApp,
+    FooterApp,
   },
   data: () => ({
     links: [
