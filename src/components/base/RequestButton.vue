@@ -1,6 +1,6 @@
 <template>
   <div class="request-btn">
-    <v-btn color="secondary" flat height="50px" width="140px" rounded="xl">
+    <v-btn color="secondary" flat height="50px" width="140px" rounded="xl" @click="$router.push('/contact-us')">
       <span class="white--text font-14 uppercase">Request Demo</span>
     </v-btn>
     <img v-if="hasAnimation" class="request-btn__img" width="60" src="@/assets/images/button-animation.gif" alt="" />
