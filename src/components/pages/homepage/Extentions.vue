@@ -12,7 +12,7 @@
       >
     </div>
 
-    <div class="max-width relative mt-14">
+    <div class="max-width relative mt-14 pt-2">
       <Splide
         class="slider relative z-99"
         :options="options"
@@ -23,7 +23,7 @@
           class="pa-2 cursor-pointer"
           v-for="(card, i) in cards"
           :key="i"
-          @click="$router.push('extentions/' + card.id)"
+          @click="$router.push('/extentions/' + card.id)"
         >
           <div class="extention-card text-center h-100">
             <img class="mx-auto mb-6" :src="getImageUrl(card.img)" />
@@ -90,7 +90,6 @@ export default {
       },
     ],
     options: {
-      perPage: 3,
       autoWidth: true,
       focus: 0,
       arrows: false,
@@ -132,7 +131,7 @@ export default {
     border-radius: 16px;
     background: white;
     padding: 110px 55px;
-    width: 420px;
+    width: 370px;
   }
 
   .next-arrow {

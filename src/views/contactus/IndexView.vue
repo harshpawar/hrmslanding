@@ -125,15 +125,15 @@ export default {
     socials: [
       {
         img: "insta-icon",
+        url: 'https://www.instagram.com/mialysihr'
       },
       {
         img: "facebook",
+        url: 'https://www.facebook.com/profile.php?id=100091941018195'
       },
       {
-        img: "twitter",
-      },
-      {
-        img: "pintrest-icon",
+        img: "linkedIn",
+        url: 'https://www.linkedin.com/company/mialysi/'
       },
     ],
   }),

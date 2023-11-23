@@ -152,9 +152,11 @@ Overall, the free Mobile Application in Mialysi is a game-changer, providing a s
       return new URL(`../../assets/images/${name}`, import.meta.url).href;
     },
     toggleModel(i) {
-      this.models.forEach((modl, idx) => {
+      this.extentions.forEach((modl, idx) => {
         if (i == idx) {
-          modl.active = !modl.active;
+          modl.active = true;
+        }else{
+          modl.active = false;
         }
       });
     },

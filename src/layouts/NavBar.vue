@@ -16,7 +16,7 @@
           <router-link
             :to="link.router"
             class="cursor-pointer mx-4 navbar__link"
-            :class="link.active ? 'secondary--text ' : ''"
+            :class="link.active ? 'navbar__link__hovered ' : ''"
             v-for="(link, i) in links"
             :key="i"
           >
@@ -34,7 +34,7 @@
           @click="goTo"
 
         >
-          <span class=" font-700 font-18">Signin / Signup</span>
+          <span class=" font-700 font-18">Sign In</span>
         </v-btn>
 
         </div>
@@ -67,29 +67,50 @@ export default {
       {
         name: "Core Modules",
         active: false,
-        router: 'core-models'
+        router: '/core-modules'
       },
       {
-        name: "Extensions",
+        name: "Extentions",
         active: false,
-        router: 'extentions'
+        router: '/extentions'
       },
       {
         name: "About us",
         active: false,
-        router: 'about-us'
+        router: '/about-us'
       },
       {
         name: "Contact us",
         active: false,
-        router: 'contact-us'
+        router: '/contact-us'
       },
     ],
   }),
+  watch:{
+    $route:{
+      handler(){
+        this.checkRoute()
+      }
+    }
+  },
   methods:{
     goTo(){
       window.open('https://dashboard.mialysi.com/login')
+    },
+    checkRoute(){
+      this.links.forEach(link => {
+        if(this.$route.name.slice(0, -1) == link.name){
+          link.active = true
+        }else{
+          link.active = false
+
+        }
+      })
+
     }
+  },
+  created(){
+this.checkRoute()
   }
 };
 </script>
@@ -109,6 +130,12 @@ export default {
       span {
         color: #f57343 !important;
       }
+    }
+    
+  }
+  .navbar__link__hovered{
+    span {
+      color: #f57343 !important;
     }
   }
 

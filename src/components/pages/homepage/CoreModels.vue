@@ -27,7 +27,7 @@
           class="mb-10"
         >
           <div class="module-card relative h-100 cursor-pointer"
-          @click="$router.push('core-models/'+card.id)"
+          @click="$router.push('/core-modules/'+card.id)"
           >
             <div class="module-card__second-card secondary"></div>
             <div

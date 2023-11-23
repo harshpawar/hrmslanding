@@ -15,7 +15,7 @@ export default {
   },
   methods: {
     goTo() {
-      window.open("http://web.whatsapp.com/send?phone=+966555074410");
+      this.$router.push('/contact-us')
     },
   },
 };

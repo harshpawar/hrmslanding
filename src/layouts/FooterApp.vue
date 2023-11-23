@@ -95,7 +95,7 @@
 
           <div class="d-flex align-center mt-1">
             <a class="mx-1" href="" v-for="(social, i) in socials" :key="i">
-              <img :src="getImageUrl(social.img)" alt="" />
+              <img width="22" height="22" :src="getImageUrl(social.img)" alt="" />
             </a>
           </div>
         </div>
@@ -195,15 +195,15 @@ export default {
     socials: [
       {
         img: "insta-icon",
+        url: 'https://www.instagram.com/mialysihr'
       },
       {
         img: "facebook",
+        url: 'https://www.facebook.com/profile.php?id=100091941018195'
       },
       {
-        img: "twitter",
-      },
-      {
-        img: "pintrest-icon",
+        img: "linkedIn",
+        url: 'https://www.linkedin.com/company/mialysi/'
       },
     ],
   }),

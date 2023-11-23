@@ -29,13 +29,6 @@
           <div class="z-9 relative client-card__main py-8 px-4 h-100">
             <div class="d-flex align-center justify-space-between">
               <div class="d-flex align-center">
-                <img
-                  class="d-block mx-auto"
-                  :src="getImageUrl(client.img)"
-                  alt=""
-                  width="45"
-                  height="45"
-                />
                 <div class="mx-2">
                   <span class="d-block font-16">{{ client.name }}</span>
                   <span class="d-block font-14">{{ client.job }}</span>

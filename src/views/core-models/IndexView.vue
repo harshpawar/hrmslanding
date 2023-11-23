@@ -175,7 +175,9 @@ export default {
     toggleModel(i) {
       this.models.forEach((modl, idx) => {
         if (i == idx) {
-          modl.active = !modl.active;
+          modl.active = true;
+        }else{
+          modl.active = false;
         }
       });
     },
