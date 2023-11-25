@@ -94,7 +94,7 @@
           <span class="white--text mx-3">Follow :</span>
 
           <div class="d-flex align-center mt-1">
-            <a class="mx-1" href="" v-for="(social, i) in socials" :key="i">
+            <a class="mx-1" :href="social.url" v-for="(social, i) in socials" :key="i">
               <img width="22" height="22" :src="getImageUrl(social.img)" alt="" />
             </a>
           </div>

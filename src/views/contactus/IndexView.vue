@@ -107,7 +107,7 @@
           </div>
         </div>
         <div class="d-flex align-center mt-1 contact-socials">
-          <a class="mr-3" href="" v-for="(social, i) in socials" :key="i">
+          <a class="mr-3" :href="social.url" v-for="(social, i) in socials" :key="i">
             <img width="27" height="27" :src="getImageUrl(social.img)" alt="" />
           </a>
         </div>
