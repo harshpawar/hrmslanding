@@ -31,15 +31,15 @@
 
               <v-form class="mt-5">
                 <input-field class="mt-4" placeholder="Name"></input-field>
+                <input-field class="mt-4" placeholder="Company Name"></input-field>
                 <input-field class="mt-4" placeholder="Email"></input-field>
-                <input-field class="mt-4" placeholder="Comapny"></input-field>
                 <input-field
                   class="mt-4"
-                  placeholder="Phone number"
+                  placeholder="Phone Number"
                 ></input-field>
                 <textarea-field
                   class="mt-4"
-                  placeholder="Describe"
+                  placeholder="Message"
                 ></textarea-field>
 
                 <div class="d-flex justify-end">

@@ -21,7 +21,7 @@
           </ul>
         </v-col>
         <v-col cols="12" md="2">
-          <request-button :hasAnimation="false"></request-button>
+          <request-button @click="$router.push('/contact-us')" :hasAnimation="false"></request-button>
         </v-col>
       </v-row>
     </div>

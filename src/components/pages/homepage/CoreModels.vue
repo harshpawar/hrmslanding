@@ -26,19 +26,20 @@
           style="flex-direction: column"
           class="mb-10"
         >
-          <div class="module-card relative h-100 cursor-pointer"
-          @click="$router.push('/core-modules/'+card.id)"
+          <div
+            class="module-card relative h-100 cursor-pointer"
+            @click="$router.push('/core-modules/' + card.id)"
           >
             <div class="module-card__second-card secondary"></div>
             <div
               class="z-9 relative module-card__main py-8 px-4 text-center h-100"
             >
               <img
-                class="d-block mx-auto"
+                class="d-block mx-auto mb-4 object-contain"
                 :src="getImageUrl(card.img)"
                 alt=""
-                width="80"
-                height="80"
+                width="60"
+                height="60"
               />
               <span
                 class="d-block font-15 font-600 dark--text uppercase mb-1"
@@ -58,57 +59,57 @@ export default {
   data: () => ({
     cards: [
       {
-        id: '1',
-        img: "card-1",
+        id: "1",
+        img: "core-models/employee-general.png",
         title: "Employee general information",
         hash: "Employee general information",
         desc: "Streamline your HR processes & provide your team with easy access to secure employee data",
       },
       {
-        id: '2',
-        img: "card-2",
+        id: "2",
+        img: "core-models/time-tracking.png",
         title: "Time tracking",
         hash: "Time tracking",
         desc: "Accurately track employee attendance as well as simplify & automate time off requests",
       },
       {
-        id: '3',
-        img: "card-3",
+        id: "3",
+        img: "core-models/payroll-management.png",
         title: "Payroll management",
         hash: "Payroll management",
         desc: "Streamline your payroll processes & ensure that your employees are paid accurately & on time",
       },
       {
-        id: '4',
-        img: "card-3",
+        id: "4",
+        img: "core-models/invoicing.png",
         title: "invoicing",
         hash: "invoicing",
         desc: "Effortlessly generate & dispatch invoices to your clients seamlessly from within our platform ",
       },
       {
-        id: '5',
-        img: "card-1",
+        id: "5",
+        img: "core-models/task-management.png",
         title: "task management",
         hash: "task management",
         desc: "Assign tasks to team members, set deadlines & track progress all in one place",
       },
       {
-        id: '6',
-        img: "card-2",
+        id: "6",
+        img: "core-models/recruitment.png",
         title: "recruitment",
         hash: "recruitment",
         desc: "Have full control over your recruitment process with a streamlined & simplified feature",
       },
       {
-        id: '7',
-        img: "card-3",
+        id: "7",
+        img: "core-models/performance.png",
         title: "Performance management",
         hash: "Performance management",
         desc: "Set performance goals, provide regular feedback & conduct performance evaluations in one place",
       },
       {
-        id: '8',
-        img: "card-3",
+        id: "8",
+        img: "core-models/learning-management.png",
         title: "Learning management",
         hash: "Learning management",
         desc: "Create & manage training programs, track employee progress & evaluate the effectiveness of your training initiatives",
@@ -117,7 +118,7 @@ export default {
   }),
   methods: {
     getImageUrl(name) {
-      return new URL(`../../../assets/images/${name}.png`, import.meta.url)
+      return new URL(`../../../assets/images/${name}`, import.meta.url)
         .href;
     },
   },
