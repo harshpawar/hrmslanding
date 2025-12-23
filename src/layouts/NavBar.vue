@@ -40,9 +40,7 @@
         </div>
       </div>
     </div>
-    <transition name="fade" mode="out-in">
-      <router-view />
-    </transition>
+    <router-view />
     <footer-app></footer-app>
 
   </div>
@@ -95,7 +93,7 @@ export default {
   },
   methods:{
     goTo(){
-      window.open('https://dashboard.mialysi.com/login')
+      window.open('http://165.227.45.71/login')
     },
     checkRoute(){
       this.links.forEach(link => {

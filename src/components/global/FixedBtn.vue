@@ -27,9 +27,6 @@ export default {
   bottom: 70px;
   right: 50px;
   z-index: 9999;
-  animation: fadeUpBtn 1s 1s forwards;
-  opacity: 0;
-  transform: translateY(50px);
 }
 
 @keyframes fadeUpBtn {

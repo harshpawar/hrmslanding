@@ -4,14 +4,7 @@
       <div class="d-flex align-center hero-title">
         <img width="250" :src="getImageUrl('gif1', 'gif')" />
         <div>
-          <VueWriter
-            class="z-9"
-            :array="['Why choose multiple HR tools,|', 'When you can have the one solution?']"
-            :eraseSpeed="50"
-            :typeSpeed="100"
-            :delay="1000"
-          >
-          </VueWriter>
+          <h1 class="z-9">Why choose multiple HR tools, When you can have the one solution?</h1>
         </div>
       </div>
       <v-row

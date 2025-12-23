@@ -5,37 +5,37 @@ const routes = [
     component: () => import("../layouts/NavBar.vue"),
     children: [
       {
-        path: "/",
+        path: "",
         name: "Home ",
         component: () => import("../views/homepage/IndexView.vue"),
       },
       {
-        path: "/about-us",
+        path: "about-us",
         name: "About us ",
         component: () => import("../views/aboutus/IndexView.vue"),
       },
       {
-        path: "/contact-us",
+        path: "contact-us",
         name: "Contact us ",
         component: () => import("../views/contactus/IndexView.vue"),
       },
       {
-        path: "/core-modules",
+        path: "core-modules",
         name: "Core Modules ",
         component: () => import("../views/core-models/IndexView.vue"),
       },
       {
-        path: "/core-modules/:id",
+        path: "core-modules/:id",
         name: "Core Moduless",
         component: () => import("../views/core-models/IndexView.vue"),
       },
       {
-        path: "/extentions",
+        path: "extentions",
         name: "Extentions ",
         component: () => import("../views/extentions/IndexView.vue"),
       },
       {
-        path: "/extentions/:id",
+        path: "extentions/:id",
         name: "Extentionss",
         component: () => import("../views/extentions/IndexView.vue"),
       },
